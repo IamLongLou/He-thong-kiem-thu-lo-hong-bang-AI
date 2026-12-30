@@ -4,7 +4,7 @@
 Hệ thống kiểm thử lỗ hổng tự động bằng AI
 
 
-**Hệ thống kiểm thử xâm nhập tự động đa đại lý (Multi-agent Offensive Security).**
+**(Multi-agent Offensive Security).**
 
 </div>
 
