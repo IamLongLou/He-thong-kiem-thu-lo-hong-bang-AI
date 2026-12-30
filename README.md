@@ -1,8 +1,7 @@
 <div align="center">
 
-<img src="web/public/logo.svg" width="84" alt="ARTEX logo" />
 
-# ARTEX - Hệ thống kiểm thử lỗ hổng tự động bằng AI
+Hệ thống kiểm thử lỗ hổng tự động bằng AI
 
 [Tiếng Việt](README.md) · [English](README.en.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md)
 
