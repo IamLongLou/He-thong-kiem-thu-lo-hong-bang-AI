@@ -1,16 +1,18 @@
 
 
-ARTEX is a self-hosted, LLM-driven penetration testing platform. It is not a chat wrapper around
-a scanner: a planner splits a goal into intents, workers execute them with real tools, and the
-results are written back into **two linked graphs**: one for what you know about the target, one
-for how the test is progressing. Every finding can carry the captured request and response that
-justify it, and every autonomous action passes through scope rules, approval gates and budgets.
+
 
 > ⚠️ **TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM & CẢNH BÁO SỬ DỤNG (DISCLAIMER)**
 >
 > - **Mục đích duy nhất**: Công cụ này được phát triển phục vụ riêng cho mục đích nghiên cứu học thuật, giáo dục và **kiểm thử an ninh hệ thống (Penetration Testing / Security Auditing)** trên các hạ tầng mà bạn **sở hữu hoặc đã có văn bản ủy quyền hợp pháp**.
 > - **Nghiêm cấm**: **TUYỆT ĐỐI KHÔNG** sử dụng công cụ này cho các hành vi dò quét trái phép, tấn công mạng, đánh cắp dữ liệu, hoặc bất kỳ mục đích xấu / vi phạm pháp luật nào khác.
 > - **Trách nhiệm pháp lý & hậu quả**: Tác giả và cộng đồng phát triển **MIỄN TRỪ TOÀN BỘ TRÁCH NHIỆM** đối với bất kỳ thiệt hại, rủi ro hay hậu quả pháp lý nào phát sinh từ việc sử dụng (hoặc lạm dụng) công cụ này. Người dùng tự chịu 100% trách nhiệm trước pháp luật về mọi hành vi của mình.
+
+ARTEX is a self-hosted, LLM-driven penetration testing platform. It is not a chat wrapper around
+a scanner: a planner splits a goal into intents, workers execute them with real tools, and the
+results are written back into **two linked graphs**: one for what you know about the target, one
+for how the test is progressing. Every finding can carry the captured request and response that
+justify it, and every autonomous action passes through scope rules, approval gates and budgets.
 
 - **It explores, it doesn't chat.** Goal decomposition, intent dispatch, worker execution and
   write-back form a closed loop that keeps advancing until the goal is proven.
