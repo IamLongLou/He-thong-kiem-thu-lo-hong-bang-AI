@@ -3,6 +3,10 @@ name: patch-diff
 description: "Invoke this skill when the task is recovering a vulnerability from a vendor fix: a CVE with a patch but no public PoC, Patch Tuesday triage, a distribution backport gap, or a closed-source security patch that needs root-cause analysis. Diff the patched and unpatched builds, infer the bug class from the added guards, and verify with a PoC that crashes only the unpatched build."
 ---
 
+## DevForge-wide Agent rules (mandatory)
+
+Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
+
 # Patch Diff (N-day recovery from vendor fixes)
 
 Under an **authorized** engagement, recover a vulnerability from the fix that closed it: obtain the before and after builds, align symbols, diff the binaries, read the added checks to infer the bug class, then prove the bug with a PoC that reproduces on the unpatched build and runs clean on the patched one. The standing finding quality gates and the adversarial gate in your system prompt apply throughout: a crash you cannot reproduce on demand is a hypothesis, not a finding.

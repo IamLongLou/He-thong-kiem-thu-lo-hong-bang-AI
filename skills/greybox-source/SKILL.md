@@ -3,6 +3,10 @@ name: greybox-source
 description: "Deterministic grey-box web source surface extraction and coverage frontier seeding: inventory HTTP routes, auth hints, and bounded secret-redacted static sinks (sqli, rce, ssrf, path_traversal, deserialization, ssti, open_redirect, xss, hardcoded_secret) from an authorized target repository without executing application code, then seed ARTEX coverage frontier cells via ingest_source_surface."
 ---
 
+## DevForge-wide Agent rules (mandatory)
+
+Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
+
 # greybox-source: offline web source surface extraction
 
 When source code for an authorized web target is present inside the worker

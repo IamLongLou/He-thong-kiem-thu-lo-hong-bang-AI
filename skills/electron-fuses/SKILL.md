@@ -3,6 +3,10 @@ name: electron-fuses
 description: "Offline, read-only Electron binary fuse wire and ASAR header hardening checker. Decodes V1 fuse flags, embedded Electron version strings, ASAR header structure, and macOS CVE-2026-70597 patch status without executing target binaries or touching the network."
 ---
 
+## DevForge-wide Agent rules (mandatory)
+
+Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
+
 # Electron Fuses & ASAR Hardening Check
 
 Inspect a packaged Electron desktop binary, `app.asar`, or installation directory offline to report its V1 fuse wire posture, embedded Electron version, ASAR header bounds, sibling `app/` fallback risk, and PE/Mach-O code-signature headers.

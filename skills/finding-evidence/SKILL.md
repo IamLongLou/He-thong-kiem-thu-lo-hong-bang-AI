@@ -3,6 +3,10 @@ name: finding-evidence
 description: "Invoke when recording, reporting, or verifying a vulnerability finding in ARTEX, or when proving a goal. Require verbatim evidence bound to real captured HTTP traffic: use record_fact for exploration, report_finding only for confirmed vulns, bind_finding_traffic + update_finding_report with exact evidence quotes, prove_goal with verified provenance; keep third-party intel separate; never fabricate traffic ids, quotes, or reproducible proof; honor evidence_version."
 ---
 
+## DevForge-wide Agent rules (mandatory)
+
+Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
+
 # Finding evidence (keep the receipts)
 
 ARTEX separates **facts** from **findings** and requires proof. Read

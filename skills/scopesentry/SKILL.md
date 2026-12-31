@@ -4,6 +4,10 @@ description: "Manage the security scanning platform (projects, tasks, templates,
 mcps: ScopeSentry
 ---
 
+## DevForge-wide Agent rules (mandatory)
+
+Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
+
 # ScopeSentry MCP usage guide
 
 For deployments connected to an external **ScopeSentry instance** through ARTEX's MCP integration.

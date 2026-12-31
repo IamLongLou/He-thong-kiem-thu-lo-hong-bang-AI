@@ -2,6 +2,10 @@
 name: third-party-code-review
 description: Mandatory before using any third-party code (public exploits/PoCs, GitHub raw files, gists, cloned repos, pip/npm/go packages, scripts piped to a shell). Read it whenever you are about to download, clone, install or run code you did not write yourself. Explains the operator-approval gate, how to pre-audit the code, and the SHA-256 blocklist.
 ---
+
+## DevForge-wide Agent rules (mandatory)
+
+Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
 # Third-party code review (MANDATORY)
 
 Downloading, cloning or installing third-party code is gated: the platform pauses the call and the

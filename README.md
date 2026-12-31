@@ -1,10 +1,20 @@
 <div align="center">
 
+<img src="web/public/logo.svg" width="84" alt="ARTEX logo" />
 
-Hệ thống kiểm thử lỗ hổng tự động bằng AI
+# ARTEX - Hệ thống kiểm thử lỗ hổng tự động bằng AI
 
+[Tiếng Việt](README.md) · [English](README.en.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md)
 
-**(Multi-agent Offensive Security).**
+**Hệ thống kiểm thử xâm nhập tự động đa đại lý (Multi-agent Offensive Security).**
+
+A planner explores, workers run real tools, and every finding stays bound to the assets and HTTP traffic that prove it.
+
+[![Release](https://badgen.net/github/release/BaaRai/ARTEX?label=release&color=6b34db)](https://github.com/BaaRai/ARTEX/releases)
+[![License](https://img.shields.io/github/license/BaaRai/ARTEX?color=6b34db)](LICENSE)
+[![Go](https://img.shields.io/github/go-mod/go-version/BaaRai/ARTEX?color=6b34db)](go.mod)
+
+[Bắt đầu nhanh](#bắt-đầu-nhanh-quick-start) · [Hướng dẫn cài đặt](INSTALL.md) · [Hình ảnh giao diện](#hình-ảnh-giao-diện-screenshots) · [Nguyên lý hoạt động](#nguyên-lý-hoạt-động-how-it-works) · [Cài đặt](#cài-đặt-installation) · [Cấu hình](#cấu-hình-configuration) · [Bảo mật](SECURITY.md)
 
 </div>
 

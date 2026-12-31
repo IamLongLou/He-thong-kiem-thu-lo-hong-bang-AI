@@ -3,6 +3,10 @@ name: ghidra
 description: "Static reverse engineering of native binaries through a self-hosted Ghidra sidecar: decompile functions, rank attack surface, extract strings and imports. Invoke when a task has a compiled artifact (ELF, PE, Mach-O, .so/.dll inside an APK or JAR) and needs to know what it does, which functions parse untrusted input, or where secrets and endpoints are embedded."
 ---
 
+## DevForge-wide Agent rules (mandatory)
+
+Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
+
 # ghidra: static binary analysis through the sidecar
 
 The sidecar (`ghidra-headless-rest`, an optional service enabled with `ARTEX_GHIDRA_URL`) runs Ghidra's `analyzeHeadless` and answers over a local HTTP API. The agent talks to it through the built-in `ghidra_*` tools; nothing here executes the uploaded file.

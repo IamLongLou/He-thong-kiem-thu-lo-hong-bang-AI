@@ -3,6 +3,10 @@ name: nuclei-scan
 description: "Invoke this skill to run nuclei template scans on an authorized, in-scope target and turn the matches into evidence-backed facts: template detection of known CVEs, misconfigurations, exposures, default credentials and tech fingerprints, gated by program policy and severity, routed through the recording proxy, and ingested with ingest_scan_output (nuclei-jsonl) so the raw output never enters context. A nuclei match is a lead, not a finding until it is independently reproduced and bound to captured traffic."
 ---
 
+## DevForge-wide Agent rules (mandatory)
+
+Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
+
 # nuclei-scan: template detection under program-policy gates
 
 nuclei (projectdiscovery/nuclei, pinned **v3.11.1** at `/usr/local/bin/nuclei`) matches a
