@@ -3,10 +3,6 @@ name: ad-network-audit
 description: "Invoke this skill when the task is an authorized audit of Active Directory or of internal network segmentation: inventory of SMB, LDAP, Kerberos and WinRM services, SMB and LDAP signing, anonymous sessions, share permissions, Kerberos delegation and weak service accounts, domain trusts, and the boundaries between network segments."
 ---
 
-## DevForge-wide Agent rules (mandatory)
-
-Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
-
 # Active Directory and internal network audit
 
 This skill checks how a domain and the network around it are configured: what is exposed, which protections are enforced, and which rights are wider than needed. It reads settings and directory attributes. Taking over accounts or moving between hosts is not part of it.

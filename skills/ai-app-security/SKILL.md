@@ -3,10 +3,6 @@ name: ai-app-security
 description: "Invoke this skill when the task is authorized offensive testing of AI-enabled web applications: LLM chat/assistant endpoints, RAG knowledge bases, agentic tool-use workflows, and MCP (Model Context Protocol) servers (OWASP LLM Top 10, indirect prompt injection, cross-tenant RAG leakage, tool abuse, and OOB exfiltration verification)."
 ---
 
-## DevForge-wide Agent rules (mandatory)
-
-Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
-
 # AI, LLM, RAG, and MCP Application Security Testing
 
 Use this skill only against authorized targets exposing LLM chat interfaces, document-retrieval (RAG) pipelines, autonomous agent tool-calling workflows, or Model Context Protocol (MCP) endpoints. Every finding must satisfy ARTEX's standing evidence gates: prove a real security impact (data leakage across trust boundaries, unauthorized tool execution, deterministic OOB callback, or privilege bypass), never report mere model compliance with harmless text.

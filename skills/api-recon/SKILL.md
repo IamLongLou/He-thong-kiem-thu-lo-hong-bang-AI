@@ -3,10 +3,6 @@ name: api-recon
 description: Invoke this skill when collecting a website's API endpoints.
 ---
 
-## DevForge-wide Agent rules (mandatory)
-
-Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
-
 # API Recon (frontend API reconnaissance)
 
 Under an **authorized** engagement, discover as completely as possible: **backend APIs** (paths, methods, parameters, response bodies), **frontend routes**, and **UI feature trigger points** (tabs, modals, table actions, etc.).
@@ -63,6 +59,13 @@ This skill **only performs API / parameter-surface reconnaissance**; it is not t
 | **depth** | `runtime_harvest.js` (Puppeteer) | API inventory, METHOD/params/response bodies, WS/SSE, reproducible batch runs |
 | **coverage** | browser + `preload.js` | Clicking tabs/modals/tables for deeper feature coverage |
 | **both** | depth then coverage | Most complete, most time-consuming |
+
+> **Worker image availability**: Static Phase 1 (`harvest_static.py`) runs with
+> Python 3 inside isolated worker containers (`Dockerfile.worker`), whereas
+> Node/Puppeteer (`runtime_harvest.js`) is not shipped in `Dockerfile.worker`.
+> Check `command -v node` before starting the Node runtime harness; when absent,
+> run Phase 1 static harvest plus Shared Browser or recorded traffic inspection
+> instead of installing Node packages in the worker.
 
 **Parameter methodology** (no universal script): paths via harvest/regex; parameters via **anchor window expansion + UI binding chains + multi-sample diff + error-driven inference** (grep recipes in [reference.md](reference.md) section J).
 

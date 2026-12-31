@@ -3,10 +3,6 @@ name: android-device
 description: "Device procedures for the android_apk workflow on an authorized Android target: launch exported activities, services and receivers, deliver deep links and intent extras, query content providers, read logcat, inspect app storage and shared preferences, and capture app traffic when the build trusts user certificates or is a debug build. Invoke after android-surface has seeded the coverage frontier and the task has a device, to close the device-required cells with evidence. TLS pinning and root or emulator detection are recorded as observed controls, never bypassed."
 ---
 
-## DevForge-wide Agent rules (mandatory)
-
-Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
-
 # android-device: device procedures for the android_apk workflow
 
 The `android-surface` skill extracts the static surface of an APK and

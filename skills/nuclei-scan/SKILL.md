@@ -3,15 +3,18 @@ name: nuclei-scan
 description: "Invoke this skill to run nuclei template scans on an authorized, in-scope target and turn the matches into evidence-backed facts: template detection of known CVEs, misconfigurations, exposures, default credentials and tech fingerprints, gated by program policy and severity, routed through the recording proxy, and ingested with ingest_scan_output (nuclei-jsonl) so the raw output never enters context. A nuclei match is a lead, not a finding until it is independently reproduced and bound to captured traffic."
 ---
 
-## DevForge-wide Agent rules (mandatory)
-
-Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
-
 # nuclei-scan: template detection under program-policy gates
+
+> **Worker image availability**: `nuclei` and `/opt/nuclei-templates` are baked
+> into the panel image (`Dockerfile`, pinned **v3.11.1** at
+> `/usr/local/bin/nuclei`), **not** into isolated worker containers
+> (`Dockerfile.worker`). Always check `command -v nuclei` first. If `nuclei` is
+> unavailable in the worker container, do not attempt to download or install it;
+> fall back to targeted checks with `RawHTTP`, `ffuf`, `curl`, or `python3`.
 
 nuclei (projectdiscovery/nuclei, pinned **v3.11.1** at `/usr/local/bin/nuclei`) matches a
 target against a large library of YAML templates and emits one structured JSON object per
-match. The community templates are **baked into the image** at `/opt/nuclei-templates`
+match. The community templates are **baked into the panel image** at `/opt/nuclei-templates`
 (pinned, pointed to by `NUCLEI_TEMPLATES_DIR`); nuclei does **not** fetch them at runtime.
 
 Use nuclei for **breadth** over known issues — a wide sweep that says "these template

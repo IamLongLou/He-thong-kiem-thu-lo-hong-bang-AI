@@ -3,10 +3,6 @@ name: cloud-k8s-audit
 description: "Invoke this skill when the task is an authorized configuration audit of Kubernetes, containers or a cloud account: RBAC and least privilege, exposure of Secrets, ConfigMaps and the API server, pod and container posture (capabilities, hostPath, mounted sockets, seccomp, AppArmor), network policies, and cloud metadata service settings (IMDSv1 or IMDSv2)."
 ---
 
-## DevForge-wide Agent rules (mandatory)
-
-Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
-
 # Kubernetes, container and cloud configuration audit
 
 This skill reviews how a cluster, its workloads and the cloud account around them are configured. It reads settings and compares them with least privilege. Use it for a target the engagement names: a cluster you were given credentials for, manifests or exports the operator supplied, or an exposed control plane endpoint in scope.

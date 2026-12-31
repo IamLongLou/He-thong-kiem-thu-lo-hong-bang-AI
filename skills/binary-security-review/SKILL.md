@@ -3,10 +3,6 @@ name: binary-security-review
 description: "Invoke this skill when the task is an authorized security review of a compiled program or library: compiler hardening (PIE, NX, RELRO, stack canaries, FORTIFY, CFG), static and dynamic analysis method, memory safety and input parsing weaknesses, and reproducible proof of a defect. Use ghidra or rea for the analysis itself."
 ---
 
-## DevForge-wide Agent rules (mandatory)
-
-Before performing this Skill, read and follow the workspace-wide rules in [agent-command-boundaries](../../../../.junie/skills/cross-cutting/agent-command-boundaries/SKILL.md). They apply to this Skill and every worker/Agent. This Skill does not grant additional permission to read, scan, install, execute, or test beyond the user's explicitly permitted scope. Pass the same rules and scope to delegated workers.
-
 # Binary hardening and program review
 
 This skill says what to check in a compiled program, in which order, and what counts as proof. `ghidra` and `rea` describe the tools that do the analysis. The review ends at a defect that can be reproduced and at its fix: building an exploit or getting around a protection is not part of it.
