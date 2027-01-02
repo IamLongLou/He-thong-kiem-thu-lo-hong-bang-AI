@@ -1,22 +1,22 @@
-## What
+## Nội dung
 
-<!-- One paragraph: the problem and the change. -->
+<!-- Một đoạn: vấn đề và thay đổi được thực hiện. -->
 
-## Why
+## Lý do
 
-<!-- The issue or the behavior this fixes. Write "none" when it is a refactor. -->
+<!-- Issue hoặc hành vi được khắc phục. Ghi "không có" nếu đây là tái cấu trúc. -->
 
-## Reviewability
+## Khả năng rà soát
 
-- [ ] This PR covers one coherent change. If it depends on another PR, I linked it above.
-- [ ] For a large mechanical change, I described the verification method under Tests.
-- [ ] "Allow edits by maintainers" is enabled (personal forks).
-- [ ] I did not edit `CHANGELOG.md` (updated by maintainers at release time).
+- [ ] PR này bao gồm một thay đổi nhất quán. Nếu phụ thuộc vào PR khác, tôi đã liên kết PR đó ở trên.
+- [ ] Với thay đổi cơ học lớn, tôi đã mô tả cách xác minh trong mục Kiểm thử.
+- [ ] Đã bật “Allow edits by maintainers” (đối với fork cá nhân).
+- [ ] Tôi không chỉnh sửa `CHANGELOG.md` (người duy trì cập nhật tệp này khi phát hành).
 
-## Tests
+## Kiểm thử
 
-<!-- Commands run and the result. Say which tests are skipped and why. -->
+<!-- Các lệnh đã chạy và kết quả. Nêu bài kiểm thử nào được bỏ qua và lý do. -->
 
-## Behavior change
+## Thay đổi hành vi
 
-<!-- What an operator or an agent will notice. Write "none" when nothing changes. -->
+<!-- Điều mà người vận hành hoặc tác tử sẽ nhận thấy. Ghi "không có" nếu không có gì thay đổi. -->

@@ -1,47 +1,47 @@
-# hardening — operator approval for third-party code
+# hardening — yêu cầu người vận hành phê duyệt mã bên thứ ba
 
-Opt-in intercept rules that pause the agent and ask the operator before it
-**acquires** third-party code — downloads from code/exploit hosts, `git clone`,
-package installs, and remote content piped straight into a shell — plus a
-`third-party-code-review` skill that tells the agent to hash, blocklist-check,
-read and summarize the code before running it.
+Các quy tắc chặn tùy chọn sẽ tạm dừng tác tử và yêu cầu người vận hành phê duyệt
+trước khi tác tử **tiếp nhận** mã bên thứ ba — tải xuống từ máy chủ lưu trữ mã/lỗ hổng,
+dùng `git clone`, cài gói hoặc chuyển nội dung từ xa trực tiếp vào shell. Ngoài ra còn có
+Skill `third-party-code-review`, hướng dẫn tác tử tính mã băm, kiểm tra danh sách chặn,
+đọc và tóm tắt mã trước khi chạy.
 
-These rules are **not** seeded by the application; nothing changes until you
-apply them. Code the agent writes itself is not gated — only the point where
-untrusted code enters.
+Ứng dụng **không** nạp sẵn các quy tắc này; hệ thống chỉ thay đổi sau khi bạn
+áp dụng chúng. Mã do chính tác tử viết không bị chặn — quy tắc chỉ áp dụng tại
+thời điểm mã không đáng tin cậy đi vào hệ thống.
 
-Apply (idempotent; restarts the `artex` service so the interceptor reloads its
-rule cache):
+Áp dụng (có thể chạy lặp lại an toàn; lệnh sẽ khởi động lại dịch vụ `artex` để
+bộ chặn nạp lại bộ nhớ đệm quy tắc):
 
     ./hardening/apply-intercept-rules.sh
 
-Requests show up under Intercept → pending in the console. With no decision in
-30 minutes the request is denied (the agent gets the refusal and takes another
-path). Change the timeout or action in the console or in `intercept-rules.sql`.
+Yêu cầu xuất hiện trong mục Intercept → pending ở giao diện quản trị. Nếu không có
+quyết định trong 30 phút, yêu cầu sẽ bị từ chối (tác tử nhận thông báo từ chối và
+chuyển sang cách khác). Thay đổi thời hạn chờ hoặc hành động trong giao diện quản trị
+hoặc trong `intercept-rules.sql`.
 
-## What this is and is not
+## Phạm vi và giới hạn
 
-- **Priority.** The rules are priority 70-72, **below** the built-in destructive
-  denies (80/90/100). `intercept.Match` returns the first rule in priority-DESC
-  order, so a command that is also destructive (e.g. `pip install x && curl -X
-  DELETE ...`) still hits the built-in DELETE deny first instead of being
-  downgraded to an approval.
-- **Tripwire, not a boundary.** The regexes match the raw `tool_input` JSON on a
-  best effort. They have bypasses and false positives — listed in
-  `skills/third-party-code-review/SKILL.md`. The real control is the human
-  decision on what they catch; the skill is what makes the agent behave when they
-  do not.
-- **One enforced rule.** Reading `/app/keys/*`, `/proc/<pid>/environ`, or the DSN
-  is a `deny` (not an approval). The SHA-256 blocklist and the rest are agent
-  discipline.
-- **Target-only mode.** Where the run uses target-only tool mode, only the
-  built-in rules are consulted and these are not; the skill still binds the agent.
+- **Độ ưu tiên.** Các quy tắc có độ ưu tiên 70–72, **thấp hơn** các quy tắc tích hợp
+  chặn lệnh phá hoại (80/90/100). `intercept.Match` trả về quy tắc đầu tiên theo thứ tự
+  ưu tiên giảm dần, vì vậy một lệnh vừa có hành vi phá hoại (ví dụ `pip install x && curl -X
+  DELETE ...`) vẫn bị quy tắc tích hợp chặn DELETE từ chối trước, không bị hạ thành yêu cầu chờ phê duyệt.
+- **Chốt cảnh báo, không phải ranh giới bảo mật.** Biểu thức chính quy cố gắng khớp
+  JSON `tool_input` thô. Chúng có thể bị vượt qua và có thể khớp nhầm — các trường hợp
+  được liệt kê trong `skills/third-party-code-review/SKILL.md`. Kiểm soát thực sự là
+  quyết định của con người đối với những trường hợp quy tắc phát hiện được; Skill giúp
+  tác tử ứng xử phù hợp cả khi quy tắc không phát hiện.
+- **Một quy tắc được thực thi.** Truy cập `/app/keys/*`, `/proc/<pid>/environ` hoặc DSN
+  sẽ bị `deny` (không phải yêu cầu phê duyệt). Danh sách chặn SHA-256 và các biện pháp
+  còn lại dựa vào kỷ luật của tác tử.
+- **Chế độ chỉ dành cho mục tiêu.** Khi lần chạy dùng chế độ công cụ chỉ dành cho mục tiêu,
+  hệ thống chỉ xét các quy tắc tích hợp sẵn, không xét các quy tắc này; Skill vẫn ràng buộc tác tử.
 
-## Tests
+## Kiểm thử
 
-`hardening/rulecheck_test.go` parses the `[hardening]` rules straight from
-`intercept-rules.sql`, runs them through `intercept.Match` (Go RE2), and
-asserts the positive matches, closed bypasses, documented open bypasses/false
-positives, and priority precedence below the built-in destructive denies:
+`hardening/rulecheck_test.go` phân tích trực tiếp các quy tắc `[hardening]` từ
+`intercept-rules.sql`, chạy chúng qua `intercept.Match` (Go RE2), rồi xác nhận
+các trường hợp khớp, trường hợp vượt qua đã được chặn, các trường hợp vượt qua/dương tính
+giả còn được ghi nhận và thứ tự ưu tiên thấp hơn các quy tắc tích hợp chặn lệnh phá hoại:
 
     go test -v ./hardening
