@@ -1,16 +1,16 @@
 # Hệ thống kiểm thử lỗ hổng bằng AI
 
-> Repository này được đưa về để phục vụ **học tập, nghiên cứu, tìm hiểu kỹ thuật, thử nghiệm và phát triển** các phương pháp kiểm thử an ninh hệ thống có sự hỗ trợ của AI. Trọng tâm sử dụng là tự kiểm thử hệ thống thuộc quyền sở hữu hoặc quản lý hợp pháp, môi trường lab và hệ thống đã được chủ sở hữu ủy quyền rõ ràng.
+> Bản lưu này được lấy từ nguồn mã nguồn mở để phục vụ **nghiên cứu, học hỏi và phân tích kỹ thuật phi thương mại**. Nó không nhằm cung cấp sản phẩm/dịch vụ thương mại hay được dùng để vận hành, bảo vệ, kiểm thử hoặc bảo đảm an toàn/an ninh cho hệ thống thực tế. Tài liệu upstream được giữ để tham khảo; việc lưu trữ không tuyên bố quyền tác giả và không thay thế giấy phép hay thông báo bản quyền của từng thành phần.
 
 ## 1. Giới thiệu
 
-Repository lưu trữ mã nguồn của một hệ thống hỗ trợ nghiên cứu và thực hiện các hoạt động đánh giá an ninh, kiểm thử lỗ hổng với sự hỗ trợ của trí tuệ nhân tạo (AI) và các thành phần tự động hóa.
+Mã nguồn upstream mô tả một hệ thống hỗ trợ đánh giá an ninh và kiểm thử lỗ hổng với sự hỗ trợ của trí tuệ nhân tạo (AI) cùng các thành phần tự động hóa. Bản lưu trong DevForge được duy trì để đọc, tìm hiểu và phân tích cấu trúc, tài liệu và cách thiết kế của dự án.
 
-Mã nguồn được đưa về nhằm giúp người sử dụng có thể đọc, tìm hiểu, thử nghiệm, đánh giá kỹ thuật và phát triển kiến thức chuyên môn. Việc đưa mã nguồn vào repository này không đồng nghĩa với việc tuyên bố là tác giả ban đầu, chủ sở hữu toàn bộ mã nguồn gốc hoặc đại diện cho tác giả/chủ sở hữu ban đầu.
+Mã nguồn được lưu tại đây nhằm phục vụ nghiên cứu, học hỏi và phân tích phi thương mại. Việc đưa mã nguồn vào repository này không đồng nghĩa với việc tuyên bố là tác giả ban đầu, chủ sở hữu toàn bộ mã nguồn gốc hoặc đại diện cho tác giả/chủ sở hữu ban đầu.
 
 Các nội dung trong README này xác định mục đích, nguyên tắc và giới hạn sử dụng của bản lưu trữ. Đây không phải tài liệu xác nhận rằng mọi thành phần của dự án đã được kiểm toán bảo mật, cũng không phải chứng nhận rằng dự án an toàn để triển khai trong môi trường thực tế.
 
-## 2. Mục đích học tập, nghiên cứu và phát triển
+## 2. Mục đích học tập, nghiên cứu và phân tích
 
 ### 2.1. Nghiên cứu an ninh thông tin
 
@@ -28,49 +28,27 @@ Các nội dung trong README này xác định mục đích, nguyên tắc và g
 - Nghiên cứu cơ chế giới hạn phạm vi, phê duyệt hành động, ghi nhật ký và giám sát hoạt động tự động.
 - Đánh giá nguy cơ AI hiểu sai yêu cầu, suy diễn thiếu căn cứ hoặc thực hiện hành động ngoài dự kiến.
 
-### 2.3. Tự kiểm thử và nâng cao khả năng phòng vệ
+### 2.3. Nghiên cứu và thử nghiệm trong môi trường tách biệt
 
-- Kiểm thử ứng dụng, dịch vụ, máy chủ, thiết bị, mạng và hạ tầng thuộc quyền sở hữu hoặc quản lý hợp pháp.
-- Đánh giá cấu hình bảo mật và xác định những điểm cần cải thiện.
-- Thử nghiệm biện pháp khắc phục, kiểm thử lại và xác nhận kết quả.
-- Sử dụng kết quả nghiên cứu để cải thiện thiết kế, cấu hình, vận hành và khả năng bảo vệ hệ thống.
+- Đọc mã nguồn, tài liệu, kiến trúc và cách các thành phần được thiết kế.
+- Thử nghiệm phục vụ học tập trong phòng thí nghiệm hoặc môi trường mô phỏng tách biệt, không kết nối tới hệ thống thực tế.
+- Phân tích giới hạn, giả định và rủi ro kỹ thuật được mô tả trong dự án.
 
-### 2.4. Kiểm thử theo ủy quyền
+### 2.4. Không dùng cho hoạt động vận hành thực tế
 
-Có thể sử dụng dự án trong hoạt động đánh giá an ninh cho tổ chức, doanh nghiệp, khách hàng hoặc bên thứ ba khi đã có sự cho phép hợp pháp của chủ sở hữu hệ thống hoặc người có thẩm quyền.
-
-Sự cho phép cần đủ rõ để xác định người thực hiện, tài sản được kiểm thử, thời hạn, phương pháp, giới hạn tác động, điều kiện dừng và cách xử lý dữ liệu. Người thực hiện phải tuân thủ đúng phạm vi đã được chấp thuận; không tự ý mở rộng sang tài sản hoặc hoạt động khác.
+Bản lưu trong DevForge không nhằm cung cấp dịch vụ hoặc thực hiện hoạt động kiểm thử, bảo vệ hay đánh giá an ninh/an toàn cho tổ chức, khách hàng hoặc hệ thống thực tế. Tài liệu upstream có hướng dẫn vận hành vẫn được giữ để nghiên cứu; việc có ủy quyền riêng không làm thay đổi mục đích lưu trữ của bản sao này.
 
 ### 2.5. Môi trường thực hành
 
-Dự án có thể được nghiên cứu trong phòng lab, máy ảo, hệ thống mô phỏng, ứng dụng thực hành hoặc môi trường kiểm thử riêng. Người vận hành cần bảo đảm mình có quyền kiểm soát hợp pháp đối với môi trường đó và việc thử nghiệm không gây ảnh hưởng ngoài dự kiến.
+Việc thực hành (nếu có) chỉ nên diễn ra trong phòng thí nghiệm, máy ảo hoặc môi trường mô phỏng tách biệt, không dùng dữ liệu thật và không gây ảnh hưởng tới hệ thống hay bên thứ ba.
 
-## 3. Phạm vi được phép sử dụng
+## 3. Phạm vi lưu trữ và nghiên cứu
 
-| Đối tượng/môi trường | Điều kiện |
-|---|---|
-| Hệ thống cá nhân | Thuộc quyền sở hữu hoặc quyền quản lý hợp pháp của người thực hiện. |
-| Hệ thống nội bộ | Có thẩm quyền hoặc được tổ chức/người có thẩm quyền giao nhiệm vụ. |
-| Hệ thống khách hàng/bên thứ ba | Có chấp thuận hoặc ủy quyền hợp pháp, phạm vi được xác định. |
-| Bug Bounty / Vulnerability Disclosure | Tuân thủ chính sách, phạm vi tài sản và quy tắc của chương trình. |
-| Phòng lab / máy ảo / mô phỏng | Được thiết lập hoặc được phép sử dụng hợp pháp. |
-| Hạ tầng Cloud / dịch vụ thuê ngoài | Tuân thủ quyền hạn của chủ tài khoản, hợp đồng và chính sách nhà cung cấp; có chấp thuận cần thiết đối với hoạt động ảnh hưởng hạ tầng dùng chung. |
-| Hệ thống công khai trên Internet | Chỉ kiểm thử khi có quyền hợp pháp và sự cho phép phù hợp. Khả năng truy cập công khai không phải là sự cho phép kiểm thử. |
+Mục đích của bản lưu DevForge là đọc, nghiên cứu, học tập và phân tích mã nguồn/tài liệu. Không sử dụng bản lưu này như sản phẩm, dịch vụ hoặc công cụ vận hành để kiểm thử, bảo vệ hay đưa ra quyết định an toàn/an ninh cho hệ thống thực tế. Các hướng dẫn upstream về cài đặt hoặc vận hành được giữ làm tài liệu tham khảo, không phải khuyến nghị triển khai từ DevForge.
 
-### 3.1. Xác định phạm vi (Scope)
+### 3.1. Phạm vi nghiên cứu
 
-Trước khi kiểm thử hệ thống thực tế, cần xác định:
-
-1. **Mục tiêu:** tài sản nào được phép kiểm thử.
-2. **Phạm vi:** tên miền, địa chỉ IP, ứng dụng, API, tài khoản, môi trường và thành phần được bao gồm hoặc loại trừ.
-3. **Thẩm quyền:** căn cứ sở hữu, quản lý hoặc ủy quyền.
-4. **Thời gian:** thời điểm bắt đầu, kết thúc và khung giờ được phép.
-5. **Phương pháp:** loại kiểm thử được chấp thuận và hành động bị hạn chế.
-6. **Mức độ tác động:** giới hạn tải, tần suất, dữ liệu và mức can thiệp.
-7. **Điều kiện dừng:** đầu mối liên hệ và cách dừng khi có sự cố hoặc yêu cầu từ chủ sở hữu.
-8. **Xử lý kết quả:** cách lưu trữ, báo cáo, bàn giao và xóa dữ liệu.
-
-Không mở rộng phạm vi dựa trên suy đoán, mối liên hệ kỹ thuật, kết quả phát hiện hoặc khả năng truy cập.
+Ưu tiên phân tích tĩnh mã nguồn và tài liệu. Nếu cần chạy thử để hiểu cách hoạt động, chỉ dùng lab/mô phỏng tách biệt và dữ liệu giả lập; không kết nối hay gửi yêu cầu tới hệ thống thực tế.
 
 ### 3.2. Những điều không tạo ra quyền kiểm thử
 
@@ -87,26 +65,19 @@ Khi chưa xác định được quyền và phạm vi cho phép, không thực h
 
 ## 4. Nguyên tắc sử dụng có trách nhiệm
 
-Người sử dụng cần tuân thủ các nguyên tắc sau:
+Khi nghiên cứu dự án:
 
-- Chỉ kiểm thử trong phạm vi có quyền hợp pháp.
-- Không coi kết quả tự phát hiện là sự cho phép thực hiện bước kiểm thử tiếp theo.
-- Không tự ý mở rộng mục tiêu, phương pháp hoặc mức độ tác động.
-- Ưu tiên môi trường thử nghiệm tách biệt và dữ liệu không nhạy cảm.
-- Hạn chế tối đa tác động đến tính bảo mật, toàn vẹn và khả dụng của hệ thống.
-- Không thu thập, lưu giữ hoặc công bố dữ liệu không cần thiết.
-- Dừng hoạt động khi phát hiện nguy cơ vượt phạm vi hoặc ảnh hưởng ngoài dự kiến.
-- Ghi nhận phương pháp, thời điểm, phạm vi và bằng chứng để kết quả có thể được xác minh.
-- Thông báo cho chủ sở hữu theo thỏa thuận khi phát hiện vấn đề cần xử lý.
-- Bảo vệ thông tin thu thập được và tuân thủ nghĩa vụ bảo mật liên quan.
+- Giữ nguyên thông báo bản quyền, ghi công và giấy phép của nguồn gốc.
+- Không coi tài liệu hoặc ví dụ upstream là sự cho phép hay khuyến nghị triển khai trong môi trường thực tế.
+- Không dùng bản lưu này để cung cấp sản phẩm/dịch vụ thương mại hoặc để vận hành hoạt động an toàn/an ninh thực tế.
+- Nếu chạy thử nhằm hiểu mã nguồn, chỉ dùng lab/mô phỏng tách biệt và dữ liệu giả lập.
+- Không công bố dữ liệu nhạy cảm; dừng thử nghiệm nếu có nguy cơ ảnh hưởng hệ thống thật hoặc bên thứ ba.
 
 ## 5. Tuyên bố miễn trừ trách nhiệm (Disclaimer)
 
 ### 5.1. Mục đích và bản chất
 
-Dự án được lưu trữ nhằm phục vụ học tập, nghiên cứu, thử nghiệm và phát triển công nghệ bảo mật. Mã nguồn, tài liệu và công cụ không phải lời khuyến khích, lời mời gọi hoặc sự cho phép thực hiện hành vi truy cập, kiểm thử, can thiệp hay khai thác trái phép.
-
-Người sử dụng tự xác định mục đích, quyền hạn và tính hợp pháp của hoạt động dự kiến thực hiện.
+Bản sao trong DevForge được lưu trữ từ các nguồn mã nguồn mở nhằm phục vụ nghiên cứu, học hỏi và phân tích kỹ thuật phi thương mại. Bản sao không nhằm mục đích thương mại, không phải sản phẩm/dịch vụ vận hành an toàn/an ninh và không dành cho việc kiểm thử, bảo vệ hoặc đưa ra quyết định đối với hệ thống thực tế. README và hướng dẫn upstream được giữ để tham khảo; chúng không phải lời mời gọi hay sự cho phép triển khai.
 
 ### 5.2. Không cấp quyền đối với hệ thống bên thứ ba
 
@@ -191,16 +162,7 @@ Không mặc định rằng dữ liệu lưu cục bộ, dữ liệu gửi đế
 
 ### 5.8. Trách nhiệm của người sử dụng
 
-Người sử dụng chịu trách nhiệm đối với việc lựa chọn mục tiêu, xác định quyền hạn, xin phép, cấu hình, triển khai và vận hành dự án, bao gồm:
-
-- Bảo đảm có quyền hợp pháp trước khi kiểm thử.
-- Xác định và duy trì phạm vi được chấp thuận.
-- Tuân thủ điều kiện của chủ sở hữu, khách hàng, chương trình Bug Bounty và nhà cung cấp dịch vụ.
-- Đánh giá rủi ro và áp dụng biện pháp hạn chế tác động.
-- Giám sát hoạt động tự động và xác minh kết quả.
-- Bảo vệ dữ liệu, thông tin xác thực và bằng chứng.
-- Dừng hoạt động khi có nguy cơ vượt phạm vi hoặc gây ảnh hưởng không được phép.
-- Chịu trách nhiệm đối với hành vi của mình theo quy định pháp luật áp dụng.
+Người đọc cần tuân thủ giấy phép và thông báo bản quyền của từng nguồn, không coi tài liệu tham khảo là sự cho phép vận hành hoặc kiểm thử hệ thống thực tế, và chỉ chạy thử trong môi trường lab/mô phỏng tách biệt. Bản lưu này không nhằm cung cấp dịch vụ thương mại hay dùng làm giải pháp bảo đảm an toàn/an ninh.
 
 ### 5.9. Giới hạn bảo đảm và trách nhiệm
 
@@ -218,13 +180,11 @@ Người sử dụng cần tự tìm hiểu quy định pháp luật, hợp đ�
 
 ### 5.11. Xác nhận khi tải về và sử dụng
 
-**Việc truy cập, tải xuống, sao chép, cài đặt, sửa đổi hoặc sử dụng repository không đồng nghĩa với việc người sử dụng được cấp quyền truy cập, kiểm thử hoặc khai thác bất kỳ hệ thống nào của bên thứ ba.**
-
-Nếu không xác định được quyền hạn hoặc không đáp ứng điều kiện sử dụng hợp pháp, không tiến hành kiểm thử trên hệ thống liên quan.
+**Việc truy cập hoặc tải bản lưu không cấp quyền kiểm thử hay truy cập hệ thống thực tế, và bản lưu này không nhằm được dùng cho hoạt động vận hành an toàn/an ninh, kể cả khi có ủy quyền riêng.**
 
 ## 6. Nguồn gốc mã nguồn và ghi nhận
 
-Repository này là bản mã nguồn được đưa về để phục vụ học tập, nghiên cứu và phát triển. Việc lưu trữ hoặc điều chỉnh mã nguồn tại đây không đồng nghĩa với việc tuyên bố là tác giả ban đầu hoặc chủ sở hữu toàn bộ các thành phần.
+Repository này lưu trữ mã nguồn từ các nguồn mã nguồn mở để phục vụ học tập, nghiên cứu và phân tích phi thương mại. Việc lưu trữ hoặc điều chỉnh mã nguồn tại đây không đồng nghĩa với việc tuyên bố là tác giả ban đầu hoặc chủ sở hữu toàn bộ các thành phần.
 
 - Quyền tác giả và quyền sở hữu trí tuệ đối với mã nguồn gốc thuộc về các chủ thể có quyền tương ứng.
 - Thư viện, gói phụ thuộc, tài nguyên, mô hình và công cụ của bên thứ ba có thể có giấy phép riêng.
@@ -251,10 +211,8 @@ Tệp [LICENSE](LICENSE) trong repository chứa văn bản **GNU Affero General
 
 Các thư viện, gói phụ thuộc, tài nguyên và thành phần của bên thứ ba có thể chịu giấy phép riêng. README này không cấp thêm quyền, không thay thế giấy phép và không loại bỏ nghĩa vụ được quy định trong các giấy phép tương ứng.
 
+Tuyên bố phi thương mại ở trên mô tả mục đích lưu trữ của bản DevForge; nó không sửa đổi hoặc thu hẹp quyền được cấp bởi giấy phép gốc.
+
 ## 9. Thông báo cuối cùng
 
-Dự án được lưu trữ với định hướng học tập, nghiên cứu, thử nghiệm và phát triển công nghệ kiểm thử bảo mật có trách nhiệm.
-
-**Chỉ kiểm thử hệ thống thuộc quyền sở hữu/quản lý hợp pháp hoặc hệ thống đã được ủy quyền; luôn tôn trọng phạm vi cho phép, bảo vệ dữ liệu và chịu trách nhiệm đối với hoạt động của mình.**
-
-Người sử dụng cần đọc và hiểu các nguyên tắc trên trước khi triển khai dự án trong bất kỳ môi trường nào.
+Bản lưu DevForge chỉ phục vụ nghiên cứu, học hỏi và phân tích kỹ thuật phi thương mại. Không dùng bản lưu như công cụ/dịch vụ để vận hành, kiểm thử, bảo vệ hoặc bảo đảm an toàn/an ninh cho hệ thống thực tế. Hãy giữ nguyên ghi công và tuân thủ giấy phép của từng nguồn mã nguồn mở.
