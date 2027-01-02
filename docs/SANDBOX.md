@@ -1,42 +1,48 @@
 # ARTEX Sandbox MVP (`docker-compose.sandbox.yml`)
 
-The sandbox overlay separates the privileged **panel** (`artex`, holding
-PostgreSQL credentials, `jwt.key`, `secret.key`, `config.json`, and LLM keys)
-from disposable per-task **worker** containers (`artex-worker:local`).
+Lớp cấu hình sandbox tách **panel** có đặc quyền (`artex`, lưu thông tin xác thực
+PostgreSQL, `jwt.key`, `secret.key`, `config.json` và khóa LLM) khỏi các container
+**worker** dùng một lần theo từng tác vụ (`artex-worker:local`).
 
-See the [Landlock guide](LANDLOCK.md) for the worker filesystem policy and its scope.
+Xem [hướng dẫn Landlock](LANDLOCK.md) để biết chính sách hệ thống tệp của worker
+và phạm vi áp dụng.
 
-## Components
+<a id="components"></a>
+## Thành phần
 
-1. **`artex` (panel)**: API, UI, DB-only tools (`report_finding`, `insert_assets`,
-   `record_fact`). Never mounts `/var/run/docker.sock` and never executes agent
-   commands locally when `ARTEX_SANDBOX=required` (default).
-2. **`artex-runner` (`:8789` on internal `runner-net`)**: The **only** service
-   mounting an engine socket. The host side comes from `ARTEX_DOCKER_SOCK` (default
-   `/var/run/docker.sock`, set automatically for rootless Podman), and it is always
-   mounted at `/var/run/docker.sock` inside the runner so that path is the only one
-   the runner ever dials. Requires `Authorization: Bearer $ARTEX_RUNNER_TOKEN`
-   on every endpoint including `GET /v1/health`. Creates and tracks one worker +
-   one egress proxy per task by Docker label (`artex.task=<id>`).
-3. **`artex-worker-<id>` (`artex-worker:local`)**: Runs as `10001:10001`,
-   `--read-only`, `--cap-drop ALL`, `--security-opt no-new-privileges:true`,
-   `--pids-limit 512`, `--memory 2g` by default ([configurable](#worker-memory-limits)), `--cpus 2`, bounded `tmpfs` on `/tmp` and
-   `/home/exec`, mounted **only** with `/app/data/tasks/<id>:/workspace:rw` (plus
-   the panel's skill directory read-only at `/app/skills` when the runner itself
-   mounts it there, as the Compose files do, so sandboxed commands read the skills
-   the panel lists instead of the copy baked into the image, plus
-   optional operator-allowlisted read-only binds strictly under `/mnt/extra/<subpath>`,
-   a root-owned prefix on the read-only rootfs outside `/workspace`, when
-   `ARTEX_WORKER_EXTRA_BINDS` and `ARTEX_WORKER_EXTRA_BIND_ROOTS` are configured), and
-   attached **only** to the per-task `internal: true` network `artex-task-<id>`.
-   Task bridges require Docker Engine 28 or later. The runner requests isolated
-   IPv4 and IPv6 gateway modes and inhibits the bridge IPv4 address, and inspects
-   every newly created or reused task bridge to verify those options took effect
-   (cleaning up and failing closed if a daemon silently drops them). A daemon
-   rejection or a legacy task bridge with missing isolation stops setup. Podman
-   ignores Docker's `com.docker.network.bridge.*` isolation options, so on
-   Podman the runner fails closed by default rather than attaching workers to an
-   unisolated bridge; set `ARTEX_ALLOW_UNISOLATED_PODMAN_BRIDGE=1` on
+1. **`artex` (panel)**: Cung cấp API, UI và các công cụ chỉ thao tác với cơ sở dữ liệu
+   (`report_finding`, `insert_assets`, `record_fact`). Không mount
+   `/var/run/docker.sock` và không thực thi lệnh của agent tại chỗ khi
+   `ARTEX_SANDBOX=required` (mặc định).
+2. **`artex-runner` (`:8789` trên mạng nội bộ `runner-net`)**: Là dịch vụ **duy nhất**
+   mount socket của engine. Phía máy chủ lấy giá trị từ `ARTEX_DOCKER_SOCK` (mặc định
+   là `/var/run/docker.sock`, tự đặt cho Podman không root), và luôn được mount tại
+   `/var/run/docker.sock` bên trong runner để runner chỉ kết nối tới đường dẫn đó.
+   Mọi endpoint, kể cả `GET /v1/health`, đều yêu cầu
+   `Authorization: Bearer $ARTEX_RUNNER_TOKEN`. Runner tạo và theo dõi một worker
+   cùng một proxy egress cho mỗi tác vụ bằng nhãn Docker (`artex.task=<id>`).
+3. **`artex-worker-<id>` (`artex-worker:local`)**: Chạy với danh tính `10001:10001`,
+   hệ thống tệp chỉ đọc (`--read-only`), bỏ toàn bộ capability (`--cap-drop ALL`),
+   bật `--security-opt no-new-privileges:true`, giới hạn số tiến trình bằng
+   `--pids-limit 512`, bộ nhớ mặc định `--memory 2g` ([có thể cấu hình](#worker-memory-limits)),
+   CPU `--cpus 2`, và `tmpfs` có giới hạn tại `/tmp` và `/home/exec`. Worker **chỉ**
+   được mount `/app/data/tasks/<id>:/workspace:rw` (ngoài ra có thể mount chỉ đọc
+   thư mục skill của panel tại `/app/skills` khi runner mount thư mục đó như trong
+   các tệp Compose, để lệnh trong sandbox đọc được các skill mà panel liệt kê thay vì
+   bản được đóng gói sẵn trong image; ngoài ra có thể có các bind mount chỉ đọc tùy
+   chọn, được người vận hành cho phép, nằm hoàn toàn dưới `/mnt/extra/<subpath>`, một
+   tiền tố do root sở hữu trên rootfs chỉ đọc bên ngoài `/workspace`, khi đã cấu hình
+   `ARTEX_WORKER_EXTRA_BINDS` và `ARTEX_WORKER_EXTRA_BIND_ROOTS`). Worker chỉ được
+   kết nối với mạng nội bộ theo từng tác vụ `artex-task-<id>` (`internal: true`).
+   Các cầu nối mạng theo tác vụ yêu cầu Docker Engine phiên bản 28 trở lên. Runner
+   yêu cầu chế độ gateway IPv4 và IPv6 được cô lập, vô hiệu hóa địa chỉ IPv4 của cầu
+   nối, rồi kiểm tra từng cầu nối mới tạo hoặc được dùng lại để xác nhận các tùy chọn
+   đã có hiệu lực; nếu daemon âm thầm bỏ qua tùy chọn, runner dọn dẹp và từ chối tiếp
+   tục. Nếu daemon từ chối hoặc cầu nối cũ thiếu cơ chế cô lập, quá trình thiết lập sẽ
+   dừng. Podman bỏ qua các tùy chọn cô lập `com.docker.network.bridge.*` của Docker;
+   do đó runner mặc định từ chối tiếp tục trên Podman thay vì gắn worker vào một cầu
+   nối không được cô lập.
+   Set `ARTEX_ALLOW_UNISOLATED_PODMAN_BRIDGE=1` on
    `artex-runner` only if you explicitly accept that trade-off (recommended only
    with rootless Podman or host firewall rules dropping bridge-to-host traffic). Rootless Podman
    support remains unverified for task networking, cgroup limits, port publishing and workspace

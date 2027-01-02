@@ -1,56 +1,59 @@
-# UI localization
+# Bản địa hóa giao diện
 
 [Deutsch](README.de.md)
 
-English source text is the translation key. `t(key, vars)` is shared by React
-components, module constants, toasts and non-React helpers; missing keys fall back
-to English. Keep keys, `{name}` placeholders, HTML formatting tags, Go template
-actions and literal command/API examples intact when adding translations.
+Văn bản nguồn tiếng Anh là khóa dịch. `t(key, vars)` được dùng chung bởi các
+thành phần React, hằng số cấp mô-đun, thông báo bật lên và hàm trợ giúp không dùng
+React; nếu thiếu khóa, hệ thống sẽ dùng tiếng Anh. Khi thêm bản dịch, hãy giữ
+nguyên khóa, chỗ giữ chỗ `{name}`, thẻ định dạng HTML, hành động mẫu Go và các ví
+dụ lệnh/API nguyên văn.
 
-The registered locales are English (`en`), Turkish (`tr`), Spanish (`es`), French
-(`fr`), Indonesian (`id`), Brazilian Portuguese (`pt-BR`), Simplified Chinese
-(`zh-CN`), Traditional Chinese (Taiwan, `zh-TW`), Vietnamese (`vi`) and German
-(`de`). The Preferences language control renders
-`LOCALES` directly. A saved
-`artex.locale` browser preference takes priority over browser language detection;
-otherwise an exact language tag, then its base language, is matched. Chinese tags
-with the Traditional script or the Taiwan, Hong Kong or Macao locale use
-`zh-TW`; the other Chinese tags use `zh-CN`. Static export
-and unsupported languages retain the English default. Switching language saves
-the preference and reloads the page, following the existing module-level design.
+Các ngôn ngữ đã đăng ký gồm tiếng Anh (`en`), tiếng Thổ Nhĩ Kỳ (`tr`), tiếng Tây
+Ban Nha (`es`), tiếng Pháp (`fr`), tiếng Indonesia (`id`), tiếng Bồ Đào Nha
+Brazil (`pt-BR`), tiếng Trung giản thể (`zh-CN`), tiếng Trung phồn thể (Đài Loan,
+`zh-TW`), tiếng Việt (`vi`) và tiếng Đức (`de`). Bộ chọn ngôn ngữ trong mục Tùy
+chọn (Preferences) hiển thị trực tiếp `LOCALES`. Tùy chọn trình duyệt đã lưu
+`artex.locale` được ưu tiên hơn tính năng nhận diện ngôn ngữ trình duyệt; nếu
+không có, hệ thống khớp thẻ ngôn ngữ đầy đủ trước, rồi mới khớp ngôn ngữ cơ sở.
+Thẻ tiếng Trung dùng `zh-TW` nếu chỉ định chữ phồn thể hoặc vùng Đài Loan, Hồng
+Kông hay Ma Cao; các thẻ tiếng Trung khác dùng `zh-CN`. Bản xuất tĩnh và ngôn ngữ
+không được hỗ trợ giữ thiết lập mặc định là tiếng Anh. Khi đổi ngôn ngữ, hệ thống
+lưu tùy chọn rồi tải lại trang theo thiết kế cấp mô-đun hiện có.
 
-Each dictionary is a separate file, and the browser downloads only the active one.
-`index.ts` waits for it before any module that calls `t()` runs, so module
-constants are translated too. English needs no dictionary. The HTML attributes
-`lang` and `dir` reflect the active locale and its writing direction. If the
-dictionary fails to load, the UI falls back to English (`lang="en"`, `dir="ltr"`)
-until the next page load.
+Mỗi từ điển nằm trong một tệp riêng; trình duyệt chỉ tải tệp của ngôn ngữ đang
+được chọn. `index.ts` chờ tải tệp này trước khi chạy mô-đun gọi `t()`, vì vậy các
+hằng số cấp mô-đun cũng được dịch. Tiếng Anh không cần từ điển. Các thuộc tính
+HTML `lang` và `dir` phản ánh ngôn ngữ đang dùng và hướng chữ tương ứng. Nếu tải
+từ điển thất bại, giao diện chuyển về tiếng Anh (`lang="en"`, `dir="ltr"`) cho
+đến lần tải trang tiếp theo.
 
-To add a locale, add `locales/<code>.json` and register it in `Locale`, `LOCALES`,
-`DICTIONARIES` and `INTL_LOCALES` in `index.ts`. Set its writing direction in
-`DIRECTIONS` to `ltr` (left to right) or `rtl` (right to left). Date and number
-formatting uses `intlLocale`.
+Để thêm ngôn ngữ, tạo `locales/<code>.json` và đăng ký ngôn ngữ đó trong `Locale`,
+`LOCALES`, `DICTIONARIES` và `INTL_LOCALES` tại `index.ts`. Đặt hướng chữ trong
+`DIRECTIONS` thành `ltr` (từ trái sang phải) hoặc `rtl` (từ phải sang trái). Việc
+định dạng ngày tháng và số liệu dùng `intlLocale`.
 
-Run `npm run test:i18n` and `npm run build:static` from `web/`. The dictionary
-checker covers every locale, checks literal call sites, requires matching keys
-including dynamic entries, and validates placeholders. Runtime tests exercise
-language detection, persistence, English fallback and prototype-safe lookups.
+Chạy `npm run test:i18n` và `npm run build:static` từ `web/`. Trình kiểm tra từ
+điển rà soát mọi ngôn ngữ, kiểm tra các vị trí gọi `t()` trực tiếp, yêu cầu khóa
+phải khớp (kể cả mục được tạo động) và xác thực chỗ giữ chỗ. Kiểm thử thời gian
+chạy bao phủ nhận diện ngôn ngữ, lưu tùy chọn, chuyển về tiếng Anh và tra cứu an
+toàn với prototype.
 
-The initial Simplified Chinese dictionary reuses Chinese wording from this
-repository's parent of commit `e233c02` (the English translation migration), with
-additional translations for current functionality and normalized UI terminology.
-This only localizes interface text; backend data, user content, model responses,
-protocol identifiers and tool output are not rewritten.
+Từ điển tiếng Trung giản thể ban đầu kế thừa cách diễn đạt tiếng Trung từ phiên
+bản ngay trước commit `e233c02` của kho mã nguồn này (đợt chuyển đổi bản dịch
+sang tiếng Anh), đồng thời bổ sung bản dịch cho chức năng hiện tại và thống nhất
+thuật ngữ giao diện. Nội dung này chỉ bản địa hóa văn bản giao diện; dữ liệu phía
+máy chủ, nội dung người dùng, câu trả lời của mô hình, định danh giao thức và đầu
+ra công cụ không bị viết lại.
 
-The Vietnamese dictionary was translated from the English source keys by a
-native Vietnamese speaker, with terminology normalized to the terms Vietnamese
-security practitioners use. It has the same interface-only scope.
+Từ điển tiếng Việt được người bản ngữ dịch từ các khóa nguồn tiếng Anh, với thuật
+ngữ được thống nhất theo cách dùng của người làm bảo mật tại Việt Nam. Phạm vi vẫn
+chỉ giới hạn ở văn bản giao diện.
 
-The Spanish dictionary was translated from the English source keys, using the
-neutral international Spanish used in security and IT tooling. It has the same
-interface-only scope.
+Từ điển tiếng Tây Ban Nha được dịch từ các khóa nguồn tiếng Anh, sử dụng cách diễn
+đạt trung tính, phổ biến quốc tế trong công cụ bảo mật và công nghệ thông tin.
+Phạm vi vẫn chỉ giới hạn ở văn bản giao diện.
 
-The German dictionary was translated from the English source keys and follows the
-terminology of the German documentation (`docs/i18n/README.de.md`, `docs/i18n/INSTALL.de.md`,
-`docs/i18n/CONTRIBUTING.de.md`), including the informal du address. It has the same
-interface-only scope.
+Từ điển tiếng Đức được dịch từ các khóa nguồn tiếng Anh và tuân theo thuật ngữ
+trong tài liệu tiếng Đức (`docs/i18n/README.de.md`, `docs/i18n/INSTALL.de.md`,
+`docs/i18n/CONTRIBUTING.de.md`), bao gồm cách xưng hô thân mật `du`. Phạm vi vẫn
+chỉ giới hạn ở văn bản giao diện.

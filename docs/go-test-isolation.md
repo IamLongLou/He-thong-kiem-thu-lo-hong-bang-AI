@@ -1,29 +1,30 @@
-# Repeating the Go transport and cooldown tests
+# Chạy lặp lại các bài kiểm thử truyền tải và thời gian chờ Go
 
-Run these packages from the repository root with the Go version from `go.mod`.
-The tests use local fixtures and require no live services or accounts.
+Chạy các gói này từ thư mục gốc của kho mã nguồn bằng phiên bản Go được khai báo
+trong `go.mod`. Các bài kiểm thử dùng fixture cục bộ, không cần dịch vụ đang chạy
+hoặc tài khoản.
 
 ```sh
 go test -count=20 -shuffle=101 -cpu=1,4 -timeout=90s ./chatbridge ./mcphttp ./llmpool
 go test -race -count=3 -shuffle=101 ./chatbridge ./mcphttp ./llmpool
 ```
 
-In PowerShell, quote `'-cpu=1,4'`. The race detector needs a supported
-platform with cgo and a C compiler. Use `-shuffle=on` to try another order
-and replay the printed seed with `-shuffle=<seed>`. Repeat the whole package
-first if a failure depends on a preceding test.
+Trong PowerShell, đặt `'-cpu=1,4'` trong dấu nháy. Bộ phát hiện race cần nền tảng
+được hỗ trợ, có cgo và trình biên dịch C. Dùng `-shuffle=on` để thử thứ tự khác
+và chạy lại với seed được in ra bằng `-shuffle=<seed>`. Nếu lỗi phụ thuộc vào bài
+kiểm thử chạy trước đó, hãy chạy lại toàn bộ gói trước.
 
-## Fixture boundaries
+## Ranh giới của fixture
 
-- `newLocalMCPServer` owns its loopback listener and scopes the environment
-  change with `t.Setenv`. Keep tests using it serial. The suite should also
-  pass when the parent environment sets `ARTEX_MCP_ALLOW_LOCAL=0`.
-- The MCP timeout test performs discovery over loopback. A delayed in-memory
-  response then exercises the client's deadline on the `testing/synctest`
-  clock. Keep real network I/O outside that clock.
-- Telegram cancellation starts when the fixture receives the poll. The
-  five-second timer bounds a failure. The same fixture can abort its own
-  response to produce a transport error without relying on an unused port.
-- The model pool tests check the breaker one nanosecond before expiry and
-  at expiry using virtual time. The callback test probes the registry lock
-  directly so its result is independent of goroutine scheduling.
+- `newLocalMCPServer` sở hữu listener loopback và giới hạn thay đổi môi trường
+  bằng `t.Setenv`. Giữ các bài kiểm thử dùng fixture này chạy tuần tự. Bộ kiểm thử
+  cũng cần chạy thành công khi môi trường tiến trình cha đặt `ARTEX_MCP_ALLOW_LOCAL=0`.
+- Bài kiểm thử thời hạn MCP thực hiện bước khám phá qua loopback. Sau đó, phản hồi
+  bị trì hoãn trong bộ nhớ kiểm tra thời hạn của client bằng đồng hồ
+  `testing/synctest`. Không thực hiện I/O mạng thật trong phạm vi đồng hồ đó.
+- Kiểm thử hủy Telegram bắt đầu khi fixture nhận được yêu cầu thăm dò. Bộ định thời
+  năm giây giới hạn thời gian chờ khi có lỗi. Fixture tương tự có thể hủy phản hồi
+  của chính nó để tạo lỗi truyền tải mà không cần dựa vào một cổng không sử dụng.
+- Các bài kiểm thử pool mô hình kiểm tra bộ ngắt mạch (circuit breaker) một nano giây
+  trước thời điểm hết hạn và đúng thời điểm hết hạn bằng thời gian ảo. Bài kiểm thử
+  callback thăm dò trực tiếp khóa registry để kết quả không phụ thuộc lịch chạy goroutine.
